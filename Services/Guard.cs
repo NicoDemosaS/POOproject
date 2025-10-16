@@ -1,0 +1,14 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+
+namespace ProjetoNulidade.Services
+{
+    public static class Guard
+    {
+        public static void AgainstNull<T>([NotNull] ref T? value, string paramName)
+        {
+            if (value is null)
+                throw new ArgumentNullException(paramName);
+        }
+    }
+}
